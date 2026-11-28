@@ -17,4 +17,5 @@ const esquema= new mongoose.Schema({
      },
 });
 
-module.exports = mongoose.model('Sensor', esquema);/* con esto ya se crea el modelo y las funciones para hablar con la base de datos */
+module.exports = mongoose.model('Sensor', esquema);/* con esto ya se crea el modelo y las funciones para hablar con la base de datos 
+, esto vive en node_modules , mongoose.model recibe estos parametros y crea un modelo con las funciones necesarias y ajustadas para el sensor que se usaran para repositories */
