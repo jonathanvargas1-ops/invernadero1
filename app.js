@@ -9,6 +9,8 @@ app.use((req,res,next)=>{console.log (req.method, req.url);
 app.use(express.json()); /* lee la solicitud y la convierte en un objeto de JavaScript para poder usarla en el servidor */
 app.use(express.static('public'));
 
+const{SeonsoresRepositoryMongo} = require('./repositories/sensores.mongo');/* se trae el repositorio de sensores */
+
 /* aqui se inyectara repositorioa en el servicio 
 junto conn la creacion de un router? que le pasare el servicio  */
 
