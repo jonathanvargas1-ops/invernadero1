@@ -20,3 +20,20 @@ const limpiar_lectura = (doc) => doc && {
   sensor: doc.sensor,
   valor: doc.valor
 };
+
+class LecturasRepositoryMongo {
+
+  async listar() {
+    let docs = await lectura.find();/* guarda lista de las lecturas que vienen de db , pero sucias  */
+    if(docs.length === 0){
+    await lectura.insertMany(ejemplos );/* si no hay lecturas , se insertan los ejemplos */
+    docs = await lectura.find();/* se vuelve a traer la lista de lecturas */
+}
+const lecturasLimpias = [];
+    for (const doc of docs) {
+      lecturasLimpias.push(limpiar_lectura(doc));/* limpia las lecturas y las guarda en un array */
+    }
+    return lecturasLimpias;
+}
+}
+module.exports = { LecturasRepositoryMongo };
