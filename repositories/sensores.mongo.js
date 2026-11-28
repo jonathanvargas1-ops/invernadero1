@@ -24,4 +24,23 @@ class SensoresRepositoryMongo{
         return limpiar_sensor(doc);
         /* trae solo un sensor */
     }
+
+    async crear(sensor){
+        const doc = await Sensor.create(sensor);
+        return limpiar_sensor(doc);
+    }
+
+    async actualizar(id, cambios ){
+        const doc = await Sensor.findByIdAndUpdate(id,cambios, {returnDocument: 'after' , runValidators: true});
+        /* returndocument devuelve e sensor como quedo despuesd el cambio ,
+        runvalidators revisa las reglas del esquema , pq mgonse revisa las reglas solo al crear  */
+        return limpiar_sensor(doc);
+    }
+
+    async eliminar(id){
+        const doc = await Sensor.findByIdAndDelete(id);
+        return limpiar_sensor(doc);
+    }
 }
+
+module.exports = { SensoresRepositoryMongo };
