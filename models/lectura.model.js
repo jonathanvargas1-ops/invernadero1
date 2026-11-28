@@ -17,7 +17,7 @@ fecha:{
     valor:{
         type: Number,
         required:[true,'el valor es obligatorio'],
-        trim: true,
+        
     },
 });
 

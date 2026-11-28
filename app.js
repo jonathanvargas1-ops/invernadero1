@@ -20,7 +20,7 @@ app.use('/api/sensores', crear_routersensores(servicio_sensores));
 
 const {LecturasRepositoryMongo} = require('./repositories/lectura.mongo');
 const {LecturaService} = require('./services/lectura.service');
-const crear_routerlectura = require('./api/Lectura.routes');
+const crear_routerlectura = require('./api/lecturas.routes');
 const repositorio_lectura = new LecturasRepositoryMongo();
 const servicio_lectura = new LecturaService(repositorio_lectura);
 app.use('/api/lecturas', crear_routerlectura(servicio_lectura));  
