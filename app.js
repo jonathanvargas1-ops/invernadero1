@@ -10,6 +10,7 @@ app.use(express.json()); /* lee la solicitud y la convierte en un objeto de Java
 app.use(express.static('public'));
 
 const{SensoresRepositoryMongo} = require('./repositories/sensores.mongo');/* se trae el repositorio de sensores */
+const {SensoresService} = require('./services/sensores.service');/* se trae el servicio de sensores */
 
 /* aqui se inyectara repositorioa en el servicio 
 junto conn la creacion de un router? que le pasare el servicio  */
