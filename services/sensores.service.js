@@ -44,10 +44,15 @@ class SensoresService{
     }
 
     async remplazar(id, datos={}){
-        validartipovalido(datos.tipo);
-        validarEstadoValido(datos.estado);
+        validartipovalido(datos.tipo); /* si tipo no es valido manda 400 */
+        
+        let estado = datos.estado;/* aqui guardo el estado que llego , pq puede no venir devuelta */
+        if(estado=== undefined){/* y aqui ya si no vino , le pongo valor defecto que es inactivo */
+        estado = 'inactivo';
+        }
+        validarEstadoValido(estado);/* vino pero es inavalido  */
 
-        const sensorcompleto ={tipo: datos.tipo, estado: datos.estado};/* se arma el sensor completo */
+        const sensorcompleto ={tipo: datos.tipo, estado: estado};/* se arma el sensor completo */
 
         const sensoractualizado = await this.repositorio.actualizar(id, sensorcompleto);/* se remplaza el sensor */
         if(!sensoractualizado){/* si no existe el id */
