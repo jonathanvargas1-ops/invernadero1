@@ -18,6 +18,13 @@ const repositorio_sensores = new SensoresRepositoryMongo();
 const servicio_sensores = new SensoresService(repositorio_sensores);
 app.use('/api/sensores', crear_routersensores(servicio_sensores));
 
+const {LecturasRepositoryMongo} = require('./repositories/lectura.mongo');
+const {LecturaService} = require('./services/lectura.service');
+const crear_routerlectura = require('./api/Lectura.routes');
+const repositorio_lectura = new LecturasRepositoryMongo();
+const servicio_lectura = new LecturaService(repositorio_lectura);
+app.use('/api/lecturas', crear_routerlectura(servicio_lectura));  
+
 /* aqui se inyectara repositorioa en el servicio 
 junto conn la creacion de un router? que le pasare el servicio  */
 

@@ -1,4 +1,4 @@
-const monggoose = requiere ('mongoose');
+const monggoose = require ('mongoose');
 
 const esquema= new monggoose.Schema({
 
