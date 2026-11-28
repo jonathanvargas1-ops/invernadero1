@@ -1,21 +1,12 @@
 const bcrypt = require('bcryptjs');
+const {
+  COSTO,
+  normalizar,
+  validarCorreo,
+  validarClave,
+  validarNombre,
+} = require('./usuarios.reglas');
 const { ErrorApi } = require('../errores');
-
-const COSTO = 10;
-
-const normalizar = (correo) => correo.trim().toLowerCase();
-
-function validarRegistro(correo, clave, nombre) {
-  if (typeof correo !== 'string' || !/^\S+@\S+\.\S+$/.test(correo.trim())) {
-    throw new ErrorApi(400, 'El correo no es válido');
-  }
-  if (typeof clave !== 'string' || clave.length < 8) {
-    throw new ErrorApi(400, 'La clave debe tener al menos 8 caracteres');
-  }
-  if (typeof nombre !== 'string' || !nombre.trim()) {
-    throw new ErrorApi(400, 'El nombre es obligatorio');
-  }
-}
 
 class AuthService {
   constructor(repo, { secreto, expira } = {}) {
@@ -23,8 +14,11 @@ class AuthService {
     this.secreto = secreto;
     this.expira = expira;
   }
+
   async registrar({ correo, clave, nombre } = {}) {
-    validarRegistro(correo, clave, nombre);
+    validarCorreo(correo);
+    validarClave(clave);
+    validarNombre(nombre);
 
     const correoNormalizado = normalizar(correo);
     const existente = await this.repo.buscarPorCorreo(correoNormalizado);
