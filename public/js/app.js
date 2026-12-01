@@ -1,4 +1,4 @@
-const repo_sensores = new LocalStorageSensorRepository();
+const repo_sensores = new ApiSensorRepository();
 const service_sensores = new SensorService(repo_sensores);
 
 const repo_lectura = new LocalStorageLecturaRepository();
