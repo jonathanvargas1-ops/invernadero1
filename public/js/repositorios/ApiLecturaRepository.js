@@ -16,4 +16,8 @@ async pedir (ruta, opciones){
 
 }
 
+async listar (){
+    return await this.pedir(this.url);
+}
+
 }
