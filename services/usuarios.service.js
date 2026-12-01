@@ -73,7 +73,9 @@ class UsuariosService {
     if (datos.rol !== undefined) {
       cambios.rol = datos.rol;
     }
-
+    if (Object.keys(cambios).length === 0) {
+  throw new ErrorApi(400, 'No se proporcionaron cambios válidos');
+}
     return this.repo.actualizar(id, cambios);
   }
 
