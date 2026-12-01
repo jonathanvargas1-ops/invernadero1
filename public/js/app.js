@@ -1,7 +1,7 @@
 const repo_sensores = new ApiSensorRepository();
 const service_sensores = new SensorService(repo_sensores);
 
-const repo_lectura = new LocalStorageLecturaRepository();
+const repo_lectura = new ApiLecturaRepository();
 const service_lectura = new LecturaService(repo_lectura);
 
 document.addEventListener('alpine:init', () => {
