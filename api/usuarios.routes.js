@@ -18,3 +18,16 @@ const crearRouterUsuarios = (servicio) => {
   router.put('/:id', async (req, res) => {
     res.json(await servicio.editar(req.params.id, req.body));
   });
+  router.patch('/:id', async (req, res) => {
+    res.json(await servicio.editar(req.params.id, req.body));
+  });
+
+  router.delete('/:id', async (req, res) => {
+    await servicio.eliminar(req.params.id);
+    res.sendStatus(204);
+  });
+
+  return router;
+};
+
+module.exports = crearRouterUsuarios;
