@@ -87,4 +87,4 @@ class UsuariosService {
   }
 }
 
-module.exports = UsuariosService;
+module.exports = { UsuariosService };

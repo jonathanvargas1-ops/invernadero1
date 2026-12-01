@@ -53,4 +53,4 @@ class UsuarioRepositoryMongo {
   }
 }
 
-module.exports = UsuarioRepositoryMongo;
+module.exports = { UsuarioRepositoryMongo };
