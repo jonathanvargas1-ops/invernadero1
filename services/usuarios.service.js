@@ -73,8 +73,33 @@ class UsuariosService {
     if (datos.rol !== undefined) {
       cambios.rol = datos.rol;
     }
-
+    if (Object.keys(cambios).length === 0) {
+  throw new ErrorApi(400, 'No se proporcionaron cambios válidos');
+}
     return this.repo.actualizar(id, cambios);
+  }
+  async reemplazar(id, { correo, clave, nombre, rol } = {}) {
+    await this.buscar(id);
+
+    validarCorreo(correo);
+    validarClave(clave);
+    validarNombre(nombre);
+
+    const correoNormalizado = normalizar(correo);
+    const existente = await this.repo.buscarPorCorreo(correoNormalizado);
+    if (existente && existente.id !== id) {
+      throw new ErrorApi(409, 'Ya existe un usuario registrado con ese correo');
+    }
+
+    const hash = await bcrypt.hash(clave, COSTO);
+    const datosCompletos = {
+      correo: correoNormalizado,
+      nombre: nombre.trim(),
+      hash,
+      rol: rol ?? 'usuario',
+    };
+
+    return this.repo.actualizar(id, datosCompletos);
   }
 
   async eliminar(id) {
@@ -85,4 +110,4 @@ class UsuariosService {
   }
 }
 
-module.exports = UsuariosService;
+module.exports = { UsuariosService };

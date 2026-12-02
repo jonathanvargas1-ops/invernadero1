@@ -25,8 +25,21 @@ const repositorio_lectura = new LecturasRepositoryMongo();
 const servicio_lectura = new LecturaService(repositorio_lectura);
 app.use('/api/lecturas', crear_routerlectura(servicio_lectura));  
 
-/* aqui se inyectara repositorioa en el servicio 
-junto conn la creacion de un router? que le pasare el servicio  */
+const { UsuarioRepositoryMongo } = require('./repositories/usuarios.mongo');
+const { UsuariosService } = require('./services/usuarios.service');
+const { AuthService } = require('./services/auth.service');
+const crearRouterUsuarios = require('./api/usuarios.routes');
+const crearRouterAuth = require('./api/auth.routes');
+
+const usuarioRepo = new UsuarioRepositoryMongo();
+const usuariosService = new UsuariosService(usuarioRepo);
+const authService = new AuthService(usuarioRepo, {
+  secreto: process.env.JWT_SECRET,
+  expira: process.env.JWT_EXPIRA || '1h',
+});
+
+app.use('/api/usuarios', crearRouterUsuarios(usuariosService));
+app.use('/api/auth', crearRouterAuth(authService));
 
 app.use((req, res) => {
   res.status(404).json({ error: `No existe ${req.method} ${req.url}` });
