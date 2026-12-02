@@ -16,7 +16,7 @@ class InvernaderoRepositoryMongo {
     const doc = await Invernadero.create(datos);
     return aInvernadero(doc);
   }
-  
+
   async listarPorUsuario(usuarioId) {
     const docs = await Invernadero.find({ usuarioId }).sort({ createdAt: 1 });
     return docs.map(aInvernadero);
@@ -34,7 +34,7 @@ class InvernaderoRepositoryMongo {
 
   async actualizar(id, datos) {
     const doc = await Invernadero.findByIdAndUpdate(id, datos, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
     return aInvernadero(doc);

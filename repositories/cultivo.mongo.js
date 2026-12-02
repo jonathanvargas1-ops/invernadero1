@@ -32,7 +32,7 @@ class CultivoRepositoryMongo {
 
   async actualizar(id, datos) {
     const doc = await Cultivo.findByIdAndUpdate(id, datos, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
     return aCultivo(doc);
