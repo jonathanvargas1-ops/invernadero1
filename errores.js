@@ -26,6 +26,9 @@ class ErrorApi extends Error{
         return new ErrorApi(400, mensajes.join(', '));
         /* msj.join(', ') une todos los mensajes con una coma y un espacio, */
 }
+if (err.type === 'entity.parse.failed') {
+    return new ErrorApi(400, 'JSON esta mal formado');
+}
 return err;
     }
 
