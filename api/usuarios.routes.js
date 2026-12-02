@@ -15,8 +15,8 @@ const crearRouterUsuarios = (servicio) => {
     res.location(`/api/usuarios/${usuario.id}`).status(201).json(usuario);
   });
 
-  router.put('/:id', async (req, res) => {
-    res.json(await servicio.editar(req.params.id, req.body));
+ router.put('/:id', async (req, res) => {
+    res.json(await servicio.reemplazar(req.params.id, req.body));
   });
   router.patch('/:id', async (req, res) => {
     res.json(await servicio.editar(req.params.id, req.body));
