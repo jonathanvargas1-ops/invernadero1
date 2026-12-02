@@ -9,13 +9,13 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('lecturas', () => lecturacontroller(service_lectura));
     Alpine.data('filaSensor',()=>filaSensorController());
 
-    const cultivoRepository = new LocalStorageCultivoRepository();
+    const cultivoRepository = new ApiCultivoRepository();
     const cultivoService = new CultivoService(cultivoRepository);
     Alpine.data('cultivosController', () => cultivosController(cultivoService));
     Alpine.data('filaCultivo', () => filaCultivoController());
     Alpine.data('formularioCultivo', formularioCultivo);
 
-    const invernaderoRepository = new LocalStorageInvernaderoRepository();
+    const invernaderoRepository = new ApiInvernaderoRepository();
     const invernaderoService = new InvernaderoService(invernaderoRepository);
     Alpine.data('invernaderoController', () => invernaderoController(invernaderoService, cultivoService, service_sensores, service_lectura));
     Alpine.data('formularioInvernadero', formularioInvernadero);
