@@ -66,7 +66,7 @@ _validarCompleto(body) {
   async _exigirNombreLibre(usuarioId, nombre, excluirId) {
     const repetido = await this.repo.buscarPorNombre(usuarioId, nombre);
     if (repetido && repetido.id !== String(excluirId)) {
-      throw new ErrorApi(400, `Ya tienes un cultivo llamado "${nombre}"`);
+      throw new ErrorApi(409, `Ya tienes un cultivo llamado "${nombre}"`);
     }
   }
 }
