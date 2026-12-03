@@ -4,8 +4,10 @@ class ApiUsuarioRepository extends UsuarioRepository {
     this.url = "/api/usuarios";
   }
 
-  async pedir(ruta, opciones) {
-    const respuesta = await fetch(ruta, opciones);
+  async pedir(ruta, opciones={}) {
+    const respuesta = await fetch(ruta,{ ...opciones,
+      headers:{'Content-Type': 'application/json', Authorization: `Bearer ` + localStorage.getItem('token')},
+    });
     if (respuesta.status === 204) {
       return null;
     }
