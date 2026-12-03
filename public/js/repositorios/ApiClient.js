@@ -10,7 +10,7 @@ class ApiClient {
             }
         });
 
-                if (respuesta.status === 401 && !ruta !== '/api/auth/login') {
+                if (respuesta.status === 401 && !ruta.startsWith('/api/auth')) {
             localStorage.removeItem('token');
             window.location.href = 'login.html';
             throw new Error('Sesión expirada. Inicia sesión nuevamente.');
