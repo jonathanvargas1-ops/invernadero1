@@ -15,3 +15,6 @@ class ApiUsuarioRepository extends UsuarioRepository {
     }
     return cuerpo;
   }
+  async listar() {
+    return await this.pedir(this.url);
+  }
