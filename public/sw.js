@@ -1,4 +1,4 @@
-const CACHE_NAME = 'invernadero-cache-v4';
+const CACHE_NAME = 'invernadero-cache-v5';
 const urlsToCache = [
   'admin_usuarios.html',
   'admin_estadistica.html',
@@ -31,7 +31,7 @@ const urlsToCache = [
   'js/repositorios/ApiCultivoRepository.js',
   'js/repositorios/invernaderoRepository.js',
   'js/repositorios/ApiInvernaderoRepository.js',
-  
+
     'js/servicios/SensorService.js',
   'js/servicios/LecturaService.js',
   'js/servicios/CultivoService.js',
