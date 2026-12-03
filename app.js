@@ -39,7 +39,7 @@ const authService = new AuthService(usuarioRepo, {
   expira: process.env.JWT_EXPIRA || '1h',
 });
 
-app.use('/api/usuarios', crearRouterUsuarios(usuariosService));
+app.use('/api/usuarios',verificarToken, crearRouterUsuarios(usuariosService));
 app.use('/api/auth', crearRouterAuth(authService));
 
 const CultivoRepositoryMongo = require('./repositories/cultivo.mongo');

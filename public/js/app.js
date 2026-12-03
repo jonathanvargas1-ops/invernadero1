@@ -20,7 +20,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('invernaderoController', () => invernaderoController(invernaderoService, cultivoService, service_sensores, service_lectura));
     Alpine.data('formularioInvernadero', formularioInvernadero);
 
-    const usuarioRepo = new LocalStorageUsuarioRepository();
+    const usuarioRepo = new ApiUsuarioRepository();
     const usuarioService = new UsuarioService(usuarioRepo);
     const estadisticaService = new EstadisticaService(usuarioRepo, repo_sensores, cultivoRepository);
     Alpine.data('adminUsuarios', () => adminUsuariosController(usuarioService));
