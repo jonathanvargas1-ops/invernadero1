@@ -33,3 +33,25 @@ class ApiUsuarioRepository extends UsuarioRepository {
     };
     return await this.pedir(this.url, opciones);
   }
+  async editar(usuario) {
+    const datos = {
+      nombre: usuario.nombre,
+      correo: usuario.correo,
+      rol: usuario.rol
+    };
+    if (usuario.clave) {
+      datos.clave = usuario.clave;
+    }
+    const opciones = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(datos)
+    };
+    return await this.pedir(`${this.url}/${usuario.id}`, opciones);
+  }
+  async eliminar(id) {
+    await this.pedir(`${this.url}/${id}`, { method: "DELETE" });
+  }
+}
