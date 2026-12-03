@@ -28,7 +28,7 @@ const invernaderoSchema = new mongoose.Schema({
     default: 'Operativo', 
     maxlength: [100, 'El estado no puede superar 100 caracteres'] },
     usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true, index: true }
-}, { timestamps: true });
+});
 
 
 

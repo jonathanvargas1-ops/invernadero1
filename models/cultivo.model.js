@@ -14,7 +14,7 @@ const cultivoSchema = new mongoose.Schema({
     trim: true, minlength: [2, 'El estado debe tener al menos 2 caracteres'], maxlength: [60, 'El estado no puede superar 60 caracteres']
   },
   usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true, index: true }
-}, { timestamps: true });
+});
 
 
 module.exports = mongoose.model('Cultivo', cultivoSchema);
