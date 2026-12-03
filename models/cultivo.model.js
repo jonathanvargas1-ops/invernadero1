@@ -15,6 +15,6 @@ const cultivoSchema = new mongoose.Schema({
   },
   usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true, index: true }
 }, { timestamps: true });
-cultivoSchema.index({ usuarioId: 1, nombre: 1 }, { unique: true, collation: { locale: 'es', strength: 2 } });
+
 
 module.exports = mongoose.model('Cultivo', cultivoSchema);
