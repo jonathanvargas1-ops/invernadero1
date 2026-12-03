@@ -17,14 +17,14 @@ const crear_routersensores = require('./api/sensores.routes');/* se trae el rout
 
 const repositorio_sensores = new SensoresRepositoryMongo();
 const servicio_sensores = new SensoresService(repositorio_sensores);
-app.use('/api/sensores', crear_routersensores(servicio_sensores));
+app.use('/api/sensores', verificarToken, crear_routersensores(servicio_sensores));/* falta aqui */
 
 const {LecturasRepositoryMongo} = require('./repositories/lectura.mongo');
 const {LecturaService} = require('./services/lectura.service');
 const crear_routerlectura = require('./api/lecturas.routes');
 const repositorio_lectura = new LecturasRepositoryMongo();
 const servicio_lectura = new LecturaService(repositorio_lectura);
-app.use('/api/lecturas', crear_routerlectura(servicio_lectura));  
+app.use('/api/lecturas', verificarToken, crear_routerlectura(servicio_lectura));  /* falta aquie */
 
 const { UsuarioRepositoryMongo } = require('./repositories/usuarios.mongo');
 const { UsuariosService } = require('./services/usuarios.service');
