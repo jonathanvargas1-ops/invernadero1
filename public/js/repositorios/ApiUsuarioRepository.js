@@ -18,3 +18,18 @@ class ApiUsuarioRepository extends UsuarioRepository {
   async listar() {
     return await this.pedir(this.url);
   }
+  async crear(usuario) {
+    const opciones = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        nombre: usuario.nombre,
+        correo: usuario.correo,
+        clave: usuario.clave,
+        rol: usuario.rol
+      })
+    };
+    return await this.pedir(this.url, opciones);
+  }
