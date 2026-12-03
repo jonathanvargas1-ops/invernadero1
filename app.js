@@ -1,5 +1,6 @@
 const express = require('express');
 const { manejarErrores} = require('./errores');/* trae archivo directo de errores.js y saca manejarErroress */
+const verificarToken = require('./middleware/auth');
 const app = express(); 
 
 app.use((req,res,next)=>{console.log (req.method, req.url);
@@ -16,14 +17,14 @@ const crear_routersensores = require('./api/sensores.routes');/* se trae el rout
 
 const repositorio_sensores = new SensoresRepositoryMongo();
 const servicio_sensores = new SensoresService(repositorio_sensores);
-app.use('/api/sensores', crear_routersensores(servicio_sensores));
+app.use('/api/sensores', verificarToken, crear_routersensores(servicio_sensores));/* falta aqui */
 
 const {LecturasRepositoryMongo} = require('./repositories/lectura.mongo');
 const {LecturaService} = require('./services/lectura.service');
 const crear_routerlectura = require('./api/lecturas.routes');
 const repositorio_lectura = new LecturasRepositoryMongo();
 const servicio_lectura = new LecturaService(repositorio_lectura);
-app.use('/api/lecturas', crear_routerlectura(servicio_lectura));  
+app.use('/api/lecturas', verificarToken, crear_routerlectura(servicio_lectura));  /* falta aquie */
 
 const { UsuarioRepositoryMongo } = require('./repositories/usuarios.mongo');
 const { UsuariosService } = require('./services/usuarios.service');
@@ -40,6 +41,21 @@ const authService = new AuthService(usuarioRepo, {
 
 app.use('/api/usuarios', crearRouterUsuarios(usuariosService));
 app.use('/api/auth', crearRouterAuth(authService));
+
+const CultivoRepositoryMongo = require('./repositories/cultivo.mongo');
+const InvernaderoRepositoryMongo = require('./repositories/invernaderos.mongo');
+const CultivoService = require('./services/cultivo.service');
+const InvernaderoService = require('./services/invernadero.service');
+const crearRouterCultivos = require('./api/cultivo.routes');
+const crearRouterInvernaderos = require('./api/invernaderos.routes');
+
+const cultivoRepo = new CultivoRepositoryMongo();
+const cultivoService = new CultivoService(cultivoRepo);
+app.use('/api/cultivos', verificarToken, crearRouterCultivos(cultivoService));
+
+const invernaderoRepo = new InvernaderoRepositoryMongo();
+const invernaderoService = new InvernaderoService(invernaderoRepo);
+app.use('/api/invernaderos', verificarToken, crearRouterInvernaderos(invernaderoService));
 
 app.use((req, res) => {
   res.status(404).json({ error: `No existe ${req.method} ${req.url}` });

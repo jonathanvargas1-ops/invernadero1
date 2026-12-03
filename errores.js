@@ -9,7 +9,7 @@ class ErrorApi extends Error{
     function traducirMongoose (err){
         /* err es un objeto de error de Mongoose */
         if (err.code === 11000) {/* puntero accede al codigo de error, el cual 11000 es para decir dato repetido  */
-            const campo= Object.keys(err.keyPattern)[0];
+            const campo= Object.keys(err.keyPattern || {})[0] || 'campo';
             /* err.keyPattern es un objeto que contiene los campos que causaron el error y object.keys() devuelve un array con las claves y la casilla [0]
             lo muestra */
             return new ErrorApi(409,`ya existe un registro con ese campo: ${campo}`);

@@ -25,11 +25,11 @@ class UsuarioService {
     }
 
     async login(correo, clave) {
-        const usuarios = await this.repo.listar();
-        const usuario = usuarios.find(u => u.correo === correo && u.clave === clave);
-        if (!usuario) {
-            throw new Error('Correo o contraseña incorrectos.');
-        }
-        return usuario;
+        const respuesta = await new ApiClient().pedir('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ correo, clave })
+        });
+        localStorage.setItem('token', respuesta.token);
+        return respuesta.usuario;
     }
 }

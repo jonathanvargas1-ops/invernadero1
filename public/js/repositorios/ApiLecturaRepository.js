@@ -3,8 +3,11 @@ class ApiLecturaRepository extends LecturaRepository {
         super();
         this.url = "/api/lecturas";
     }
-async pedir (ruta, opciones){
-    const respuesta = await fetch( ruta, opciones);
+async pedir (ruta, opciones={}){
+    const respuesta = await fetch( ruta,{ 
+        ...opciones,
+        headers:{'Content-Type': 'application/json', Authorization: `Bearer ` + localStorage.getItem('token')},
+});
     if (respuesta.status === 204){
         return null;
     }
@@ -15,7 +18,6 @@ async pedir (ruta, opciones){
     return cuerpo;/* los datos q mando la api  */
 
 }
-
 async listar (){
     return await this.pedir(this.url);
 }

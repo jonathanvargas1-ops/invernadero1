@@ -24,5 +24,8 @@ async function iniciarServidor() {
 
 }
 
-iniciarServidor();
+iniciarServidor().catch((err) => {
+    console.error('No se pudo iniciar el servidor:', err.message);
+    process.exit(1);
+});
     
