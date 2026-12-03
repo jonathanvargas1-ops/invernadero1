@@ -16,7 +16,7 @@ class CultivoRepositoryMongo {
   }
 
   async listarPorUsuario(usuarioId) {
-    const docs = await Cultivo.find({ usuarioId }).sort({ createdAt: 1 });
+    const docs = await Cultivo.find({ usuarioId });
     return docs.map(aCultivo);
   }
 

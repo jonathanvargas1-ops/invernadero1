@@ -18,7 +18,7 @@ class InvernaderoRepositoryMongo {
   }
 
   async listarPorUsuario(usuarioId) {
-    const docs = await Invernadero.find({ usuarioId }).sort({ createdAt: 1 });
+    const docs = await Invernadero.find({ usuarioId });
     return docs.map(aInvernadero);
   }
 
