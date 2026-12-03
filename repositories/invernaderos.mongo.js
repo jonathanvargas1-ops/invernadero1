@@ -28,7 +28,7 @@ class InvernaderoRepositoryMongo {
   }
 
   async buscarPorNombre(usuarioId, nombre) {
-    const doc = await Invernadero.findOne({ usuarioId, nombre }).collation({ locale: 'es', strength: 2 });
+    const doc = await Invernadero.findOne({ usuarioId, nombre });
     return aInvernadero(doc);
   }
 

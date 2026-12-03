@@ -26,8 +26,7 @@ class CultivoRepositoryMongo {
   }
 
   async buscarPorNombre(usuarioId, nombre) {
-    const doc = await Cultivo.findOne({ usuarioId, nombre }).collation({ locale: 'es', strength: 2 });
-    return aCultivo(doc);
+    const doc = await Cultivo.findOne({ usuarioId, nombre });
   }
 
   async actualizar(id, datos) {
