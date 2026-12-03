@@ -41,7 +41,7 @@ class UsuarioRepositoryMongo {
 
   async actualizar(id, datos) {
     const doc = await Usuario.findByIdAndUpdate(id, datos, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
     return aUsuario(doc);
@@ -53,4 +53,4 @@ class UsuarioRepositoryMongo {
   }
 }
 
-module.exports = UsuarioRepositoryMongo;
+module.exports = { UsuarioRepositoryMongo };

@@ -1,7 +1,7 @@
-const repo_sensores = new LocalStorageSensorRepository();
+const repo_sensores = new ApiSensorRepository();
 const service_sensores = new SensorService(repo_sensores);
 
-const repo_lectura = new LocalStorageLecturaRepository();
+const repo_lectura = new ApiLecturaRepository();
 const service_lectura = new LecturaService(repo_lectura);
 
 document.addEventListener('alpine:init', () => {
@@ -9,18 +9,18 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('lecturas', () => lecturacontroller(service_lectura));
     Alpine.data('filaSensor',()=>filaSensorController());
 
-    const cultivoRepository = new LocalStorageCultivoRepository();
+    const cultivoRepository = new ApiCultivoRepository();
     const cultivoService = new CultivoService(cultivoRepository);
     Alpine.data('cultivosController', () => cultivosController(cultivoService));
     Alpine.data('filaCultivo', () => filaCultivoController());
     Alpine.data('formularioCultivo', formularioCultivo);
 
-    const invernaderoRepository = new LocalStorageInvernaderoRepository();
+    const invernaderoRepository = new ApiInvernaderoRepository();
     const invernaderoService = new InvernaderoService(invernaderoRepository);
     Alpine.data('invernaderoController', () => invernaderoController(invernaderoService, cultivoService, service_sensores, service_lectura));
     Alpine.data('formularioInvernadero', formularioInvernadero);
 
-    const usuarioRepo = new LocalStorageUsuarioRepository();
+    const usuarioRepo = new ApiUsuarioRepository();
     const usuarioService = new UsuarioService(usuarioRepo);
     const estadisticaService = new EstadisticaService(usuarioRepo, repo_sensores, cultivoRepository);
     Alpine.data('adminUsuarios', () => adminUsuariosController(usuarioService));
