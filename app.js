@@ -1,5 +1,6 @@
 const express = require('express');
 const { manejarErrores} = require('./errores');/* trae archivo directo de errores.js y saca manejarErroress */
+const verificarToken = require('./middleware/auth');
 const app = express(); 
 
 app.use((req,res,next)=>{console.log (req.method, req.url);
@@ -40,6 +41,21 @@ const authService = new AuthService(usuarioRepo, {
 
 app.use('/api/usuarios', crearRouterUsuarios(usuariosService));
 app.use('/api/auth', crearRouterAuth(authService));
+
+const CultivoRepositoryMongo = require('./repositories/cultivo.mongo');
+const InvernaderoRepositoryMongo = require('./repositories/invernaderos.mongo');
+const CultivoService = require('./services/cultivo.service');
+const InvernaderoService = require('./services/invernadero.service');
+const crearRouterCultivos = require('./api/cultivo.routes');
+const crearRouterInvernaderos = require('./api/invernaderos.routes');
+
+const cultivoRepo = new CultivoRepositoryMongo();
+const cultivoService = new CultivoService(cultivoRepo);
+app.use('/api/cultivos', verificarToken, crearRouterCultivos(cultivoService));
+
+const invernaderoRepo = new InvernaderoRepositoryMongo();
+const invernaderoService = new InvernaderoService(invernaderoRepo);
+app.use('/api/invernaderos', verificarToken, crearRouterInvernaderos(invernaderoService));
 
 app.use((req, res) => {
   res.status(404).json({ error: `No existe ${req.method} ${req.url}` });
