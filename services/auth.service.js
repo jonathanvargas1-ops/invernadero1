@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const {
   COSTO,
   normalizar,
@@ -32,6 +33,24 @@ class AuthService {
       nombre: nombre.trim(),
       hash,
     });
+  }
+
+  async login({ correo, clave } = {}) {
+    if (typeof correo !== 'string' || typeof clave !== 'string' || !correo.trim() || !clave) {
+      throw new ErrorApi(400, 'El correo y la clave son obligatorios');
+    }
+
+    const conHash = await this.repo.buscarConHash(normalizar(correo));
+    const coincide = conHash ? await bcrypt.compare(clave, conHash.hash) : false;
+    if (!coincide) {
+      throw new ErrorApi(401, 'Credenciales inválidas');
+    }
+
+    const usuario = await this.repo.buscarPorId(conHash.id);
+    const token = jwt.sign({ id: usuario.id, rol: usuario.rol }, this.secreto, {
+      expiresIn: this.expira,
+    });
+    return { token, usuario };
   }
 }
 

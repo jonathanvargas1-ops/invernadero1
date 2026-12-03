@@ -8,7 +8,9 @@ const crearRouterAuth = (servicio) => {
     res.location(`/api/usuarios/${usuario.id}`).status(201).json(usuario);
   });
 
-  // aquí va POST /login (Fernando)
+  router.post('/login', async (req, res) => {
+    res.json(await servicio.login(req.body));
+  });
 
   return router;
 };

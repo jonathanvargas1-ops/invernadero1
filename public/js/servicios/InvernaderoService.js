@@ -46,7 +46,7 @@ class InvernaderoService {
             throw new Error('La dirección del invernadero es obligatoria.');
         }
         return await this.repository.editar({
-            id: Number(datos.id),
+            id: datos.id,
             nombre: datos.nombre.trim(),
             zona: datos.zona.trim(),
             direccion: datos.direccion.trim(),

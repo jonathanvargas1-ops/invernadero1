@@ -40,7 +40,7 @@ class CultivoService {
             throw new Error('Los datos del cultivo no son validos');
         }
         return await this.cultivoRepository.actualizar({
-            id: Number(datosCultivo.id),
+            id: datosCultivo.id,
             nombre: datosCultivo.nombre.trim(),
             tipo: datosCultivo.tipo.trim(),
             estado: datosCultivo.estado.trim()
