@@ -13,7 +13,7 @@ const cultivoSchema = new mongoose.Schema({
     type: String, required: [true, 'El estado del cultivo es obligatorio'],
     trim: true, minlength: [2, 'El estado debe tener al menos 2 caracteres'], maxlength: [60, 'El estado no puede superar 60 caracteres']
   },
-  usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true, index: true }
+    usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario', required: true }
 });
 
 
